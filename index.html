@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Trích Xuất User ID</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .box {
+            background: white;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 30px;
+            border-radius: 20px;
+        }
+        textarea {
+            width: 100%;
+            height: 150px;
+            padding: 10px;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            font-family: monospace;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            margin: 5px;
+            cursor: pointer;
+        }
+        .result {
+            background: #f0f0f0;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .user-item {
+            padding: 5px 10px;
+            font-family: monospace;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>🔍 TRÍCH XUẤT USER ID</h2>
+        <textarea id="data" placeholder="Dán dữ liệu user vào đây..."></textarea>
+        <br>
+        <button onclick="layUser()">📋 LẤY USER</button>
+        <button onclick="xoa()">🗑️ XÓA</button>
+        <button onclick="copyList()">📎 COPY</button>
+        
+        <div class="result">
+            <div id="count" style="background: #28a745; color: white; padding: 5px 15px; border-radius: 20px; display: inline-block;">0 user</div>
+            <div id="list" style="margin-top: 15px;"></div>
+        </div>
+    </div>
+
+    <script>
+        function layUser() {
+            let data = document.getElementById('data').value;
+            let lines = data.split('\n');
+            let users = [];
+            
+            for(let line of lines) {
+                let match = line.match(/user\d+/);
+                if(match) {
+                    users.push(match[0]);
+                }
+            }
+            
+            // HIỂN THỊ KHÔNG CÓ STT
+            let html = '';
+            for(let i = 0; i < users.length; i++) {
+                html += '<div class="user-item">' + users[i] + '</div>';
+            }
+            
+            document.getElementById('list').innerHTML = html || '<i>Không có user</i>';
+            document.getElementById('count').innerHTML = users.length + ' user';
+        }
+        
+        function xoa() {
+            document.getElementById('data').value = '';
+            document.getElementById('list').innerHTML = '';
+            document.getElementById('count').innerHTML = '0 user';
+        }
+        
+        function copyList() {
+            let items = document.querySelectorAll('.user-item');
+            let text = '';
+            
+            for(let item of items) {
+                text += item.innerText + '\n';
+            }
+            
+            if(text) {
+                navigator.clipboard.writeText(text.trim());
+                alert('✅ Đã copy ' + items.length + ' user!');
+            } else {
+                alert('❌ Không có user để copy!');
+            }
+        }
+        
+        document.getElementById('data').addEventListener('paste', function() {
+            setTimeout(layUser, 100);
+        });
+    </script>
+</body>
+</html>
